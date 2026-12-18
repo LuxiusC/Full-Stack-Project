@@ -67,14 +67,12 @@ export default function Login() {
             try {
                 const profileRes = await axios.get(`${url}/profile/${res.user.uid}`)
                 if (profileRes.status === 200) {
-                    navigate('/recipes'), { replace: true }
+                    navigate('/recipes', { replace: true })
                 }
             } catch (err) {
-                // If the backend returns a 404 (Profile not found), redirect to setProfile
                 if (err.response && err.response.status === 404) {
                     navigate('/setProfile')
                 } else {
-                    // Handle other unexpected errors (e.g., server down)
                     console.error(err)
                     setError("An error occurred while fetching your profile.")
                 }
