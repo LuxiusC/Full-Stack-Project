@@ -35,7 +35,6 @@ export function AuthProvider({ children }) {
         const unsubscribe = auth.onAuthStateChanged(async (userNow) => {
             setUser(userNow)
             if (userNow?.uid) {
-                setLoading(true)
                 await fetchUserInfo(userNow.uid)
             } else {
                 setUserInfo(null)
@@ -59,6 +58,7 @@ export function AuthProvider({ children }) {
         try {
             await signOut(auth)
             setUserInfo(null)
+            setUser(null)
         } catch (err) {
             console.error(err, err.message)
         }
