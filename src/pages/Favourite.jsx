@@ -23,7 +23,6 @@ export default function Favourite() {
     const [searchValue, setSearchValue] = useState('')
     const [success, setSuccess] = useState('')
     const [uploadState, setUploadState] = useState(false)
-    // State to handle mobile menu drawer
     const [showSidebar, setShowSidebar] = useState(false)
 
     const uid = userInfo?.firebase_uid
@@ -191,7 +190,7 @@ export default function Favourite() {
     return (
         <div className="min-vh-100" style={{ backgroundImage: `linear-gradient(rgba(244, 235, 217, 0.65), rgba(244, 235, 217, 0.6)), url(${background})`, backgroundSize: "cover", backgroundAttachment: "fixed" }}>
 
-            {/* MOBILE TOP NAVBAR (Only visible on screens smaller than tablet/desktop) */}
+
             <Navbar expand="md" className="d-md-none bg-white shadow-sm sticky-top px-3">
                 <Container fluid className="p-0">
                     <Button variant="outline-dark" onClick={handleShowSidebar} className="border-0 p-1">
@@ -219,7 +218,6 @@ export default function Favourite() {
                 </Container>
             </Navbar>
 
-            {/* MOBILE SLIDE-OUT DRAWER (Only opens when clicking 'Filter Menu' on mobile) */}
             <Offcanvas show={showSidebar} onHide={handleCloseSidebar} placement="start" className="d-md-none">
                 <Offcanvas.Header closeButton>
                     <Offcanvas.Title>Menu & Filters</Offcanvas.Title>
@@ -231,7 +229,6 @@ export default function Favourite() {
 
             <Container fluid className="p-0">
                 <Row className="g-0">
-                    {/* DESKTOP SIDEBAR (Explicitly hidden on small screens with `d-none d-md-block`) */}
                     <Col md={3} lg={2} className="d-none d-md-block vh-100 position-sticky top-0 bg-white shadow-sm border-end">
                         <SidebarContent />
                     </Col>
@@ -273,7 +270,6 @@ export default function Favourite() {
                             </Col>
                         </Row>
 
-                        {/* CARD GRID */}
                         <Row className="g-3 g-md-4">
                             {activeCategories()?.map((favourite) => (
                                 <Col key={favourite.recipe_id || favourite.id} xs={12} sm={6} md={6} lg={4} xl={3}>
@@ -338,7 +334,6 @@ export default function Favourite() {
                 </Row>
             </Container>
 
-            {/* MODAL */}
             <Modal show={show} onHide={handleClose} centered size="md">
                 <Modal.Header closeButton>
                     <Modal.Title style={{ fontFamily: "cursive" }} className="w-100 text-center">
