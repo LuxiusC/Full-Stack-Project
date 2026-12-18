@@ -14,6 +14,8 @@ export function AuthProvider({ children }) {
     const [error, setError] = useState('')
 
     console.log(userInfo?.image_url)
+    console.log(userInfo)
+    console.log(user)
 
     const fetchUserInfo = useCallback(async (uidToFetch) => {
         const targetUid = uidToFetch || auth.currentUser?.uid

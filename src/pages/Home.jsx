@@ -5,7 +5,7 @@ import icon from "./images/icon.png"
 import food1 from './images/food1.jpg'
 import food2 from './images/food2.jpg'
 import food3 from './images/food3.jpg'
-import { AuthContext } from "../contexts/AuthContext"
+import { AuthContext} from "../contexts/AuthContext"
 import { useContext } from "react"
 import { useNavigate } from "react-router-dom"
 
